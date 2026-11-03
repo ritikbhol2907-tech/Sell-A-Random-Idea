@@ -1,0 +1,10 @@
+Loaded existing database
+============================================================
+  Sell A Random Idea - API Server
+============================================================
+  Server running at: http://localhost:3000
+  API endpoints: http://localhost:3000/api/*
+  Database: srai.db (SQLite)
+============================================================
+  Press Ctrl+C to stop
+============================================================

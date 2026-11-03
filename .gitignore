@@ -1,0 +1,6 @@
+node_modules/
+srai.db
+srai.db-journal
+srai.db-wal
+.DS_Store
+server.log
