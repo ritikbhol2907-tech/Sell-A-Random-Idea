@@ -1,56 +1,57 @@
 # Sell A Random Idea — Deployment Guide
 
-## 🚀 Deploy to Railway (Recommended)
+## 🚀 Deploy to Fly.io (Recommended - FREE)
 
-### Option 1: Railway CLI (Fastest)
+Fly.io offers a **generous free tier** with persistent storage — perfect for this app.
 
-1. Install Railway CLI:
+### Step 1: Install Fly CLI
+Already installed! If not:
 ```bash
-npm install -g @railway/cli
+npm install -g flyctl
 ```
 
-2. Login:
+### Step 2: Login to Fly.io
 ```bash
-railway login
+fly auth login
 ```
+This will open your browser to authenticate.
 
-3. Initialize project:
+### Step 3: Initialize the App
 ```bash
 cd "C:\Users\Ritik\Desktop\Code\LPS\Sell A Random Idea"
-railway init
+fly launch
 ```
+- Select "No, I'll attach this to an existing app" → press Enter
+- Select your workspace
+- Choose region: `sea` (Singapore) or `hkg` (Hong Kong) for India
 
-4. Create a new project or connect existing:
+### Step 4: Create Persistent Disk
 ```bash
-railway up
+fly volumes create data --size 1
 ```
 
-That's it! Railway will automatically detect your Node.js app and deploy it.
+### Step 5: Deploy
+```bash
+fly deploy
+```
 
-### Option 2: Railway Dashboard
+### Done! 🎉
+Your site will be live at: `https://sell-a-random-idea.fly.dev`
 
-1. Go to [railway.app](https://railway.app)
-2. Sign up/Login
-3. Click "New Project" → "Deploy from GitHub repo"
-4. Connect your GitHub repo
-5. Railway will auto-detect and deploy
+---
 
-## 🔧 Environment Variables
+## 📊 Fly.io Free Tier (What You Get)
 
-Railway auto-sets `PORT`. No extra config needed.
+| Resource | Free Allowance |
+|----------|---------------|
+| VMs | 3 shared-cpu-1x (256MB RAM each) |
+| Storage | 3GB persistent disk |
+| Bandwidth | 160GB outbound/month |
+| Domains | 3 shared dynamic domains |
 
-## 📋 What Gets Deployed
+This app uses ~256MB RAM and ~50MB disk. Well within free limits.
 
-- ✅ Node.js server (Express)
-- ✅ Frontend (HTML/CSS/JS)
-- ✅ SQLite database (sql.js)
-- ✅ All API endpoints
-
-## ⚠️ Important Notes
-
-- **Database**: SQLite file is stored in the container. Data persists during container lifetime but may reset on redeploy.
-- **For production use**: Consider migrating to PostgreSQL via Railway's database add-on.
-- **Custom domain**: Add in Railway dashboard → Settings → Domains.
+---
 
 ## 🧪 Test Locally Before Deploy
 
@@ -60,16 +61,26 @@ npm start
 ```
 Then open http://localhost:3000
 
-## 🛠 Troubleshooting
+---
 
-### Server not starting on Railway
-- Check logs: `railway logs`
-- Ensure `backend/server.js` is the entry point
+## 🔧 Troubleshooting
 
-### Database not working
-- sql.js uses WASM, which is supported by Railway
-- First load may be slightly slower
+### App won't start
+```bash
+fly logs
+```
 
-### Port issues
-- Railway sets `PORT` automatically — don't hardcode it
-- Already handled in `server.js`
+### Check disk mount
+```bash
+fly status
+```
+
+### Re-deploy after changes
+```bash
+fly deploy
+```
+
+### Custom domain (optional)
+```bash
+fly certs add yourdomain.com
+```
