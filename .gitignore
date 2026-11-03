@@ -1,6 +1,25 @@
+# Dependencies
 node_modules/
+
+# Database
 srai.db
 srai.db-journal
 srai.db-wal
-.DS_Store
+
+# Logs
 server.log
+server_test.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Deployment config
+.railignore
